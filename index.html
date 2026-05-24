@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Página 207 - El efecto invernadero</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef6fb;margin:0;color:#1f2937}
+header{background:#1d4e89;color:white;padding:26px;text-align:center}
+main{max-width:1150px;margin:auto;padding:24px}
+.card{background:white;border-radius:18px;padding:22px;margin-bottom:22px;box-shadow:0 4px 14px #0001;border-left:9px solid #4ea8de}
+.card.green{border-left-color:#57cc99}.card.orange{border-left-color:#f59e0b}.card.red{border-left-color:#ef4444}
+h2{margin-top:0;color:#17456b}
+input,select,textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin:8px 0 12px;font-size:15px}
+textarea{min-height:85px}
+button{background:#2563eb;color:white;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;margin:5px 5px 8px 0}
+.hidden{display:none;background:#eef6ff;border-radius:12px;padding:12px;margin-top:8px}
+.ok{color:#15803d;font-weight:700}.bad{color:#b91c1c;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+pre{white-space:pre-wrap;background:#f8fafc;border-radius:12px;padding:14px}
+.score{font-size:22px;font-weight:800;color:#17456b}
+</style>
+<script>
+let score=0,total=0,done={};
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();}
+function show(id){document.getElementById(id).style.display='block'}
+function checkText(id, answers, fb){
+ if(done[id]) return;
+ total++;
+ const val=norm(document.getElementById(id).value);
+ let ok=answers.some(a=>val.includes(norm(a)));
+ const out=document.getElementById(fb);
+ if(ok){score++; out.innerHTML='✅ Correcto'; out.className='hidden ok';}
+ else{out.innerHTML='❌ Revisa. Piensa en las palabras clave.'; out.className='hidden bad';}
+ out.style.display='block'; done[id]=true; updateScore();
+}
+function checkSelect(id, answer, fb){
+ if(done[id]) return;
+ total++;
+ const val=document.getElementById(id).value;
+ const out=document.getElementById(fb);
+ if(val===answer){score++; out.innerHTML='✅ Correcto'; out.className='hidden ok';}
+ else{out.innerHTML='❌ Revisa.'; out.className='hidden bad';}
+ out.style.display='block'; done[id]=true; updateScore();
+}
+function updateScore(){document.getElementById('score').innerText=score+' / '+total;}
+</script>
+</head>
+<body>
+<header>
+<h1>🌍 Página 207: El efecto invernadero</h1>
+<p>Comprende el proceso, interpreta las flechas y explica el calentamiento global.</p>
+</header>
+<main>
+
+<div class="card green">
+<h2>1️⃣ Mapa visual del proceso</h2>
+<pre>☀️ Radiación solar
+↓
+🌍 La Tierra absorbe parte del calor
+↓
+🌫️ Los GEI retienen parte de la radiación infrarroja
+↓
+🌡️ Temperatura adecuada para la vida
+
+❌ Exceso de GEI
+↓
+🔥 Más calor retenido
+↓
+🌍 Calentamiento global</pre>
+</div>
+
+<div class="card">
+<h2>2️⃣ Esquema semivacío</h2>
+<p>El efecto invernadero es un fenómeno natural que ocurre en la __________.</p>
+<input id="q1"><button onclick="checkText('q1',['atmosfera'],'f1')">COMPROBAR</button><button onclick="show('r1')">MOSTRAR</button>
+<div id="f1" class="hidden"></div><div id="r1" class="hidden">✅ atmósfera</div>
+
+<p>Los GEI absorben y remiten parte de la radiación __________.</p>
+<input id="q2"><button onclick="checkText('q2',['infrarroja'],'f2')">COMPROBAR</button><button onclick="show('r2')">MOSTRAR</button>
+<div id="f2" class="hidden"></div><div id="r2" class="hidden">✅ infrarroja</div>
+
+<p>El incremento del efecto invernadero explica el __________ global.</p>
+<input id="q3"><button onclick="checkText('q3',['calentamiento'],'f3')">COMPROBAR</button><button onclick="show('r3')">MOSTRAR</button>
+<div id="f3" class="hidden"></div><div id="r3" class="hidden">✅ calentamiento global</div>
+</div>
+
+<div class="card orange">
+<h2>3️⃣ Interpreta la imagen</h2>
+<p>¿Qué representan las flechas amarillas?</p>
+<textarea id="q4"></textarea><button onclick="checkText('q4',['radiacion solar','sol','radiacion'],'f4')">COMPROBAR</button><button onclick="show('r4')">MOSTRAR RESPUESTA</button>
+<div id="f4" class="hidden"></div><div id="r4" class="hidden">✅ Representan la radiación solar que llega a la Tierra.</div>
+
+<p>¿Qué representan las flechas rojas?</p>
+<textarea id="q5"></textarea><button onclick="checkText('q5',['radiacion infrarroja','calor','retiene','atmósfera','atmosfera'],'f5')">COMPROBAR</button><button onclick="show('r5')">MOSTRAR RESPUESTA</button>
+<div id="f5" class="hidden"></div><div id="r5" class="hidden">✅ Representan la radiación infrarroja o calor que emite la superficie terrestre y que puede quedar retenido por los GEI.</div>
+</div>
+
+<div class="card">
+<h2>4️⃣ Natural o excesivo</h2>
+<p>El efecto invernadero natural es...</p>
+<select id="s1"><option>Selecciona...</option><option>Beneficioso</option><option>Siempre perjudicial</option></select>
+<button onclick="checkSelect('s1','Beneficioso','fs1')">COMPROBAR</button><button onclick="show('rs1')">MOSTRAR EXPLICACIÓN</button>
+<div id="fs1" class="hidden"></div><div id="rs1" class="hidden">✅ Es beneficioso porque permite una temperatura media adecuada para la vida.</div>
+
+<p>El exceso de GEI produce...</p>
+<select id="s2"><option>Selecciona...</option><option>Calentamiento global</option><option>Enfriamiento de la Tierra</option></select>
+<button onclick="checkSelect('s2','Calentamiento global','fs2')">COMPROBAR</button>
+<div id="fs2" class="hidden"></div>
+</div>
+
+<div class="card red">
+<h2>5️⃣ Detecta el error</h2>
+<p>“Todo efecto invernadero es malo para la Tierra.”</p>
+<textarea id="q6"></textarea><button onclick="checkText('q6',['natural','beneficioso','vida','exceso','gei'],'f6')">COMPROBAR</button><button onclick="show('r6')">MOSTRAR CORRECCIÓN</button>
+<div id="f6" class="hidden"></div><div id="r6" class="hidden">❌ Error: el efecto invernadero natural es necesario para la vida. El problema es el aumento excesivo de GEI.</div>
+
+<p>“Sin efecto invernadero natural la Tierra estaría más caliente.”</p>
+<textarea id="q7"></textarea><button onclick="checkText('q7',['fria','-20','menos','caliente'],'f7')">COMPROBAR</button><button onclick="show('r7')">MOSTRAR CORRECCIÓN</button>
+<div id="f7" class="hidden"></div><div id="r7" class="hidden">❌ Error: sin efecto invernadero natural la Tierra estaría mucho más fría, alrededor de -20 ºC.</div>
+</div>
+
+<div class="card">
+<h2>6️⃣ Causa → consecuencia</h2>
+<div class="grid">
+<div>
+<p>Exceso de CO₂ en la atmósfera →</p>
+<select id="s3"><option>Selecciona...</option><option>Más calor retenido</option><option>Menos radiación solar</option><option>Desaparece la atmósfera</option></select>
+<button onclick="checkSelect('s3','Más calor retenido','fs3')">COMPROBAR</button><div id="fs3" class="hidden"></div>
+</div>
+<div>
+<p>Más calor retenido →</p>
+<select id="s4"><option>Selecciona...</option><option>Aumento de la temperatura</option><option>Menos contaminación</option><option>Más nieve siempre</option></select>
+<button onclick="checkSelect('s4','Aumento de la temperatura','fs4')">COMPROBAR</button><div id="fs4" class="hidden"></div>
+</div>
+</div>
+</div>
+
+<div class="card orange">
+<h2>7️⃣ Datos importantes</h2>
+<p>Antes de la Revolución Industrial había unas __________ ppm de CO₂.</p>
+<input id="q8"><button onclick="checkText('q8',['280'],'f8')">COMPROBAR</button><button onclick="show('r8')">MOSTRAR</button>
+<div id="f8" class="hidden"></div><div id="r8" class="hidden">✅ 280 ppm</div>
+
+<p>En noviembre de 2021 se alcanzaron __________ ppm de CO₂.</p>
+<input id="q9"><button onclick="checkText('q9',['414'],'f9')">COMPROBAR</button><button onclick="show('r9')">MOSTRAR</button>
+<div id="f9" class="hidden"></div><div id="r9" class="hidden">✅ 414 ppm</div>
+</div>
+
+<div class="card green">
+<h2>8️⃣ Pensamiento crítico</h2>
+<p>¿Por qué las fábricas y los vehículos pueden aumentar el efecto invernadero?</p>
+<textarea id="q10"></textarea><button onclick="checkText('q10',['co2','gei','gases','combustibles','atmosfera'],'f10')">COMPROBAR</button><button onclick="show('r10')">MOSTRAR IDEA</button>
+<div id="f10" class="hidden"></div><div id="r10" class="hidden">💡 Porque al quemar combustibles emiten CO₂ y otros gases de efecto invernadero, aumentando la retención de calor.</div>
+</div>
+
+<div class="card">
+<h2>9️⃣ Esquema vacío final</h2>
+<textarea placeholder="Reconstruye el proceso sin mirar:&#10;&#10;☀️ Radiación solar → ________ → ________ → ________"></textarea>
+<button onclick="show('r11')">MOSTRAR ESQUEMA</button>
+<div id="r11" class="hidden">☀️ Radiación solar → la Tierra absorbe calor → la superficie emite radiación infrarroja → los GEI retienen parte del calor → temperatura adecuada. Si hay exceso de GEI → más calor retenido → calentamiento global.</div>
+</div>
+
+<div class="card red">
+<h2>🔟 Examen final con puntuación</h2>
+<p>1. ¿Qué es el efecto invernadero?</p>
+<textarea id="e1"></textarea><button onclick="checkText('e1',['fenomeno natural','atmosfera','calor','gei'],'fe1')">COMPROBAR</button><button onclick="show('re1')">MOSTRAR RESPUESTA</button>
+<div id="fe1" class="hidden"></div><div id="re1" class="hidden">✅ Fenómeno natural de la atmósfera en el que los GEI retienen parte del calor.</div>
+
+<p>2. ¿Qué significa GEI?</p>
+<input id="e2"><button onclick="checkText('e2',['gases de efecto invernadero'],'fe2')">COMPROBAR</button><button onclick="show('re2')">MOSTRAR</button>
+<div id="fe2" class="hidden"></div><div id="re2" class="hidden">✅ Gases de efecto invernadero.</div>
+
+<p>3. ¿Por qué es beneficioso el efecto invernadero natural?</p>
+<textarea id="e3"></textarea><button onclick="checkText('e3',['temperatura','vida','-20','15'],'fe3')">COMPROBAR</button><button onclick="show('re3')">MOSTRAR</button>
+<div id="fe3" class="hidden"></div><div id="re3" class="hidden">✅ Porque mantiene una temperatura adecuada para la vida.</div>
+
+<p>4. ¿Qué ocurre si aumentan demasiado los GEI?</p>
+<textarea id="e4"></textarea><button onclick="checkText('e4',['calentamiento global','temperatura','calor'],'fe4')">COMPROBAR</button><button onclick="show('re4')">MOSTRAR</button>
+<div id="fe4" class="hidden"></div><div id="re4" class="hidden">✅ Aumenta el calor retenido y se produce calentamiento global.</div>
+
+<p class="score">Puntuación: <span id="score">0 / 0</span></p>
+</div>
+
+</main>
+</body>
+</html>
